@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import icon from '../assets/icon-flat-1024.png';
 import { DOWNLOAD_URL, REPO_URL } from '../links';
+import AlbumSleeve from './AlbumSleeve.astro';
 
 const tree = `The Beach Boys/
 └── 1962 - Surfin' Safari/
@@ -27,7 +28,10 @@ const tree = `The Beach Boys/
       </div>
       <figure class="hero__tree">
         <figcaption class="label hero__tree-label">On your player</figcaption>
-        <pre class="code-block" aria-label="Example folder: The Beach Boys, 1962 - Surfin' Safari, 01 Surfin' Safari.mp3">{tree}</pre>
+        <div class="hero__tree-row">
+          <AlbumSleeve title="Surfin' Safari" year="1962" size={104} />
+          <pre class="code-block" aria-label="Example folder: The Beach Boys, 1962 - Surfin' Safari, 01 Surfin' Safari.mp3">{tree}</pre>
+        </div>
       </figure>
     </div>
 
@@ -81,6 +85,12 @@ const tree = `The Beach Boys/
   }
   .hero__tree-label { color: var(--ink-muted); }
   .hero__tree .code-block { font-size: 14px; }
+  .hero__tree-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+  }
 
   .hero__art {
     position: relative;

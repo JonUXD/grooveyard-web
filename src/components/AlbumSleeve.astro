@@ -1,0 +1,83 @@
+---
+// Original illustrated album sleeve (striped sunset over a wave).
+// Deliberately NOT the real album cover: real cover art is copyrighted, so don't swap it in.
+interface Props {
+  title: string;
+  year: string;
+  size?: number;
+  class?: string;
+}
+const { title, year, size = 112, class: className } = Astro.props;
+const id = `sleeve-${title.replace(/[^a-z0-9]/gi, '').toLowerCase()}`;
+---
+
+<svg
+  class:list={['album-sleeve', className]}
+  viewBox="0 0 120 120"
+  width={size}
+  height={size}
+  role="img"
+  aria-label={`Illustrated album sleeve: ${title}, ${year}`}
+>
+  <defs>
+    <clipPath id={`${id}-sky`}>
+      <rect x="0" y="0" width="120" height="80" />
+    </clipPath>
+  </defs>
+
+  <!-- paper -->
+  <rect width="120" height="120" fill="var(--surface-raised)" />
+
+  <!-- striped setting sun -->
+  <g clip-path={`url(#${id}-sky)`}>
+    <circle cx="60" cy="80" r="36" fill="var(--warning)" />
+    <rect x="18" y="58" width="84" height="2.5" fill="var(--surface-raised)" />
+    <rect x="18" y="65" width="84" height="3.5" fill="var(--surface-raised)" />
+    <rect x="18" y="72.5" width="84" height="4.5" fill="var(--surface-raised)" />
+  </g>
+
+  <!-- sea -->
+  <rect x="0" y="80" width="120" height="40" fill="var(--accent)" />
+  <!-- curling wave -->
+  <path
+    d="M0 92 C14 84 24 84 32 90 C38 95 46 94 46 88 C46 82 38 80 34 84 C44 72 64 76 70 88 C76 98 92 98 104 88 C110 84 116 84 120 86 L120 120 L0 120 Z"
+    fill="var(--surface-inverse)"
+  />
+  <path
+    d="M0 104 C16 98 30 98 44 104 C58 110 74 110 88 104 C100 99 112 99 120 102"
+    fill="none"
+    stroke="var(--surface-raised)"
+    stroke-width="2"
+    stroke-linecap="round"
+  />
+
+  <!-- label text -->
+  <text
+    x="8" y="20"
+    fill="var(--ink)"
+    font-family="var(--font-display)"
+    font-weight="700"
+    font-size="13"
+    style="font-variation-settings: 'SOFT' 100, 'WONK' 1;"
+  >{title}</text>
+  <text
+    x="112" y="34"
+    text-anchor="end"
+    fill="var(--ink-muted)"
+    font-family="var(--font-mono)"
+    font-weight="700"
+    font-size="8"
+    letter-spacing="0.8"
+  >{year}</text>
+</svg>
+
+<style>
+  .album-sleeve {
+    display: block;
+    flex: none;
+    border: var(--border);
+    border-radius: 6px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+</style>
