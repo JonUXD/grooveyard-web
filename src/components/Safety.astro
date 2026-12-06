@@ -7,8 +7,9 @@ const facts = [
 ];
 ---
 
-<section class="section section--inverse" aria-labelledby="safety-title">
-  <div class="container">
+<section class="section section--inverse safety" aria-labelledby="safety-title">
+  <div class="safety__halftone" aria-hidden="true"></div>
+  <div class="container safety__inner">
     <div class="section-head">
       <p class="label safety__eyebrow">Handle with care</p>
       <h2 id="safety-title">Your library is safe with it.</h2>
@@ -26,6 +27,28 @@ const facts = [
 </section>
 
 <style>
+  .safety {
+    position: relative;
+    overflow: hidden;
+  }
+  .safety__inner { position: relative; }
+  /* Halftone dots (DESIGN.md §5: faint decoration at 6% opacity), cut into a
+     circle so it reads like a printed record peeking in from the corner. */
+  .safety__halftone {
+    position: absolute;
+    top: -160px;
+    right: -160px;
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    opacity: 0.06;
+    background-image: radial-gradient(circle, var(--on-inverse) 2.5px, transparent 3px);
+    background-size: 12px 12px;
+    pointer-events: none;
+  }
+  @media (max-width: 639px) {
+    .safety__halftone { width: 320px; height: 320px; top: -120px; right: -120px; }
+  }
   .safety__eyebrow { color: var(--highlight); }
   .safety__grid {
     display: grid;

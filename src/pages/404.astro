@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Base
+  title="Track missing · Grooveyard"
+  description="This page isn't on the record. Head back to the Grooveyard home page."
+>
+  <Nav />
+  <main id="main" class="section missing">
+    <div class="container missing__inner">
+      <svg class="missing__record" viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="96" fill="var(--ink)" />
+        <g fill="none" stroke="var(--ink-muted)" stroke-width="2">
+          <circle cx="100" cy="100" r="80" />
+          <circle cx="100" cy="100" r="66" />
+          <circle cx="100" cy="100" r="52" />
+        </g>
+        <circle cx="100" cy="100" r="34" fill="var(--highlight)" />
+        <circle cx="100" cy="100" r="6" fill="var(--surface)" />
+      </svg>
+      <div class="missing__copy">
+        <p class="label missing__no">Track 404</p>
+        <h1>This track is missing.</h1>
+        <p>The page you were looking for isn't on this record. It may have moved, or the link has a typo.</p>
+        <a class="button button--primary" href="/">Back to the start</a>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .missing__inner {
+    display: grid;
+    gap: var(--space-5);
+    align-items: center;
+    justify-items: start;
+  }
+  .missing__record {
+    width: min(200px, 50vw);
+    height: auto;
+    animation: spin var(--spin-duration) linear infinite;
+  }
+  .missing__copy {
+    display: grid;
+    gap: var(--space-4);
+    justify-items: start;
+  }
+  .missing__copy h1 { font-size: var(--text-h2); line-height: 1.1; }
+  .missing__copy p:not(.label) { color: var(--ink-muted); }
+  .missing__no { color: var(--ink-muted); }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  @media (min-width: 640px) {
+    .missing__inner { grid-template-columns: auto 1fr; gap: var(--space-6); }
+  }
+</style>

@@ -12,7 +12,11 @@ html {
   html { scroll-behavior: auto; }
 }
 
+/* Sticky footer: keeps the footer at the bottom on short pages like the 404 */
 body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   background: var(--surface);
   color: var(--ink);
   font-family: var(--font-body);
@@ -62,6 +66,8 @@ h3 {
   line-height: 1.2;
   font-weight: 700;
 }
+
+main { flex: 1; }
 
 p, li { max-width: var(--measure); }
 strong { font-weight: 700; }
