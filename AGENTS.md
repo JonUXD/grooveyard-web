@@ -1,0 +1,1 @@
+Read DESIGN.md before changing any visual or copy. Keep the site static Astro, plain CSS, no extra dependencies unless asked.
