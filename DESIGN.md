@@ -222,7 +222,7 @@ Keep accessibility first: Dynamic Type sizes, system light/dark, at least 4.5:1 
 
 ## 13. Tech Stack & Implementation (extension)
 
-**Stack:** Astro (static output) + plain CSS with custom properties, deployed to GitHub Pages (Cloudflare Pages is an equivalent alternative). No UI framework, no CSS framework, no analytics. Versions should be checked when the project starts.
+**Stack:** Astro (static output) + plain CSS with custom properties, deployed to Vercel (Cloudflare Pages is an equivalent alternative). No UI framework, no CSS framework, no analytics. Versions should be checked when the project starts.
 
 **Why:** the site is one static page. Astro ships HTML and CSS with no JavaScript by default, keeps sections as small reusable components, and is easy for any AI agent to read and edit.
 
@@ -245,7 +245,7 @@ grooveyard-web/
 │   └── styles/
 │       ├── tokens.css     # colours, fonts, spacing, shadows (from sections 2-6)
 │       └── global.css     # reset, typography, buttons, cards
-└── .github/workflows/deploy.yml
+└── package.json           # engines.node pins Node for Vercel builds
 ```
 
 **Design tokens (`tokens.css`)**
@@ -296,6 +296,6 @@ Fonts are self-hosted Latin-subset `.woff2` files in `public/fonts/` (OFL, see `
 - SEO/social: title, meta description, Open Graph image, canonical URL. No analytics or cookies, so no cookie banner.
 - Performance goal: Lighthouse 95+ on all four scores on mobile; total page weight under 500 KB excluding the screenshot.
 
-**Deploy:** GitHub Actions workflow builds with `npm ci && npm run build` and publishes `dist/` to GitHub Pages on every push to `main`. A custom domain is optional and can be added later with a `CNAME` file in `public/`.
+**Deploy:** Vercel's Git integration builds with `npm run build` (Astro preset, output `dist/`) on every push. `main` goes to production; other branches get preview URLs. Node version comes from `engines` in `package.json`. Keep Vercel Web Analytics and Speed Insights off. A custom domain is optional and is added in the Vercel dashboard.
 
 **Definition of done for the page:** matches section 11 blueprint, passes the "Check before finishing" list in section 9, works at 360 px wide, and loads with JavaScript disabled.
