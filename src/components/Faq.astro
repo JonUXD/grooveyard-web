@@ -12,26 +12,30 @@ import { REPO_URL } from '../links';
       <details>
         <summary><h3>Does it work with streaming songs?</h3></summary>
         <p>
-          No. Grooveyard copies files, and songs that only stream from Apple Music have no
-          file on your Mac to copy. Songs you've bought, imported or downloaded as files work.
+          No. Grooveyard copies files, and songs that only stream from the Apple Music
+          catalogue have no file on your Mac to copy. Songs you bought or added yourself work.
+          If some are in iCloud and not downloaded yet, download them in Music first.
+          Grooveyard lists anything it skips, and why.
         </p>
       </details>
       <details>
         <summary><h3>Why does macOS show a warning?</h3></summary>
         <p>
-          The app isn't notarised by Apple, so the first launch needs one extra step:
+          The app isn't notarised by Apple (that needs a paid developer account), so the first
+          launch needs one extra step:
           <a href="#install">Open Anyway</a> in Privacy &amp; Security. After that it opens normally.
         </p>
       </details>
       <details>
         <summary><h3>Does it change my Music library?</h3></summary>
-        <p>Never. It reads your library through Music and copies files out. Nothing goes back in.</p>
+        <p>Never. It reads your library through Music and copies files out. It doesn't change or delete anything in Music or on your Mac.</p>
       </details>
       <details>
         <summary><h3>Which players work?</h3></summary>
         <p>
-          Any player that reads music from folders. Files are copied exactly as they are, so
-          your player needs to support the formats in your library.
+          MP3 players, car stereos, hi-fi systems: anything that reads music from folders on a
+          drive. Files are copied exactly as they are, not converted, so your player needs to
+          support the formats in your library.
         </p>
       </details>
       <details>
@@ -40,7 +44,7 @@ import { REPO_URL } from '../links';
       </details>
       <details>
         <summary><h3>Where is the code?</h3></summary>
-        <p>On <a href={REPO_URL}>GitHub</a>. Issues and pull requests are welcome.</p>
+        <p>On <a href={REPO_URL}>GitHub</a>. Please report problems there as issues.</p>
       </details>
     </div>
   </div>
