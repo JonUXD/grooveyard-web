@@ -3,3 +3,6 @@ dist/
 .astro/
 .DS_Store
 .env
+
+# Raw screenshots and photos (processed copies go to src/assets/screenshots)
+screenshots-raw/

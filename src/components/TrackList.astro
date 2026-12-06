@@ -1,9 +1,43 @@
 ---
+import { Image } from 'astro:assets';
+import scan from '../assets/screenshots/a1-scan.webp';
+import select from '../assets/screenshots/a2-select.webp';
+import preview from '../assets/screenshots/b1-preview.webp';
+import exportDone from '../assets/screenshots/b2-export.webp';
+
 const tracks = [
-  { n: 'A1', title: 'Scan', body: 'Grooveyard reads your library through Music. It never changes it.', time: 'scan 0:10' },
-  { n: 'A2', title: 'Select', body: 'Choose the music you want on your player.', time: 'pick 0:30' },
-  { n: 'B1', title: 'Preview', body: 'See the exact folders and files before anything is copied.', time: 'look 0:15' },
-  { n: 'B2', title: 'Export', body: 'Files are copied as they are and checked. Existing files are never overwritten.', time: 'copy 2:00' },
+  {
+    n: 'A1',
+    title: 'Scan',
+    body: 'Grooveyard reads your library through Music and shows what it found. Nothing is changed.',
+    time: 'scan 0:10',
+    shot: scan,
+    alt: 'Grooveyard after a scan: 2,898 tracks found, 2,898 ready to export, 0 unavailable.',
+  },
+  {
+    n: 'A2',
+    title: 'Select',
+    body: 'Pick the artists to copy and how the folders on your player should look.',
+    time: 'pick 0:30',
+    shot: select,
+    alt: 'The Select step: a list of artists with four ticked, and folder options with a preview of the file path.',
+  },
+  {
+    n: 'B1',
+    title: 'Preview',
+    body: "See exactly how your player's Music folder will look before anything is copied.",
+    time: 'look 0:15',
+    shot: preview,
+    alt: 'The Preview step: the destination on a USB drive and a folder tree of artists, albums and numbered tracks.',
+  },
+  {
+    n: 'B2',
+    title: 'Export',
+    body: 'Files are copied as they are and checked. Existing files are never overwritten.',
+    time: 'copy 2:00',
+    shot: exportDone,
+    alt: 'Export finished: 71 copied, 0 already there, 0 not copied, 672.2 MB written.',
+  },
 ];
 ---
 
@@ -26,6 +60,24 @@ const tracks = [
         </li>
       ))}
     </ol>
+
+    <ul class="shots" aria-label="Screenshots">
+      {tracks.map((t, i) => (
+        <li>
+          <figure class:list={['sleeve', 'shot', i % 2 === 0 ? 'sleeve--tilt-left' : 'sleeve--tilt-right']}>
+            <Image
+              src={t.shot}
+              alt={t.alt}
+              widths={[480, 800, 1200, 1600]}
+              sizes="(min-width: 1024px) 520px, (min-width: 640px) calc(50vw - 40px), calc(100vw - 32px)"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption class="label">{t.n} · {t.title}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>
 
@@ -59,6 +111,24 @@ const tracks = [
   .track__text p { color: var(--ink-muted); }
   .track__leader, .track__time { display: none; }
 
+  .shots {
+    display: grid;
+    gap: var(--space-5) var(--gutter);
+    list-style: none;
+    padding: 0;
+    margin-top: var(--space-6);
+  }
+  .shot {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-3);
+  }
+  .shot :global(img) {
+    width: 100%;
+    border-radius: 8px;
+  }
+  .shot figcaption { color: var(--ink-muted); }
+
   @media (min-width: 640px) {
     .track { grid-template-columns: auto minmax(0, 2fr) minmax(var(--space-5), 1fr) auto; }
     .track__leader {
@@ -67,5 +137,6 @@ const tracks = [
       border-bottom: 2px dotted var(--line);
     }
     .track__time { display: block; color: var(--ink-muted); }
+    .shots { grid-template-columns: repeat(2, 1fr); }
   }
 </style>
