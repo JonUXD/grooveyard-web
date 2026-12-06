@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import Why from '../components/Why.astro';
+import TrackList from '../components/TrackList.astro';
+import Safety from '../components/Safety.astro';
+import Install from '../components/Install.astro';
+import Faq from '../components/Faq.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Base
+  title="Grooveyard: copy your Apple Music library to your MP3 player"
+  description="Free, open source Mac app that copies your Apple Music library into tidy artist and album folders on your MP3 player. Never changes your library, never overwrites files."
+>
+  <Nav />
+  <main id="main">
+    <Hero />
+    <Why />
+    <TrackList />
+    <Safety />
+    <Install />
+    <Faq />
+  </main>
+  <Footer />
+</Base>

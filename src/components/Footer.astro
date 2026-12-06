@@ -1,0 +1,49 @@
+---
+import { DOWNLOAD_URL, REPO_URL, LICENSE_URL } from '../links';
+---
+
+<footer class="footer section--inverse">
+  <div class="container footer__inner">
+    <p class="footer__brand">
+      Grooveyard <span class="label footer__spin">Keep it spinning</span>
+    </p>
+    <ul class="footer__links">
+      <li><a href={REPO_URL}>GitHub</a></li>
+      <li><a href={DOWNLOAD_URL}>Releases</a></li>
+      <li><a href={LICENSE_URL}>MIT licence</a></li>
+    </ul>
+    <p class="footer__note">Not affiliated with or endorsed by Apple.</p>
+  </div>
+</footer>
+
+<style>
+  .footer { padding-block: var(--space-6); }
+  .footer__inner {
+    display: grid;
+    gap: var(--space-4);
+  }
+  .footer__brand {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-3);
+    font-family: var(--font-display);
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+    font-weight: 700;
+    font-size: var(--text-h3);
+  }
+  .footer__spin { color: var(--highlight); }
+  .footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    list-style: none;
+    padding: 0;
+  }
+  .footer__links a {
+    display: inline-block;
+    min-height: 44px;
+    line-height: 44px;
+  }
+  .footer__note { font-size: var(--text-small); }
+</style>

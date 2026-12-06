@@ -1,0 +1,71 @@
+---
+const tracks = [
+  { n: 'A1', title: 'Scan', body: 'Grooveyard reads your library through Music. It never changes it.', time: 'scan 0:10' },
+  { n: 'A2', title: 'Select', body: 'Choose the music you want on your player.', time: 'pick 0:30' },
+  { n: 'B1', title: 'Preview', body: 'See the exact folders and files before anything is copied.', time: 'look 0:15' },
+  { n: 'B2', title: 'Export', body: 'Files are copied as they are and checked. Existing files are never overwritten.', time: 'copy 2:00' },
+];
+---
+
+<section id="how-it-works" class="section" aria-labelledby="tracks-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="label">How it works</p>
+      <h2 id="tracks-title">Track list</h2>
+    </div>
+    <ol class="sleeve tracks">
+      {tracks.map((t) => (
+        <li class="track">
+          <span class="track__no label" aria-hidden="true">{t.n}</span>
+          <div class="track__text">
+            <h3><span class="visually-hidden">{t.n}: </span>{t.title}</h3>
+            <p>{t.body}</p>
+          </div>
+          <span class="track__leader" aria-hidden="true"></span>
+          <span class="track__time label" aria-hidden="true">{t.time}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .tracks {
+    list-style: none;
+    display: grid;
+    max-width: 860px;
+  }
+  .track {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-2) var(--space-3);
+    align-items: center;
+    padding-block: var(--space-4);
+    border-bottom: 1px solid var(--line);
+    max-width: none;
+  }
+  .track:first-child { padding-top: 0; }
+  .track:last-child { border-bottom: 0; padding-bottom: 0; }
+  .track__no {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: var(--border);
+    border-radius: 50%;
+    letter-spacing: 0;
+  }
+  .track__text { display: grid; gap: var(--space-1); }
+  .track__text p { color: var(--ink-muted); }
+  .track__leader, .track__time { display: none; }
+
+  @media (min-width: 640px) {
+    .track { grid-template-columns: auto minmax(0, 2fr) minmax(var(--space-5), 1fr) auto; }
+    .track__leader {
+      display: block;
+      align-self: center;
+      border-bottom: 2px dotted var(--line);
+    }
+    .track__time { display: block; color: var(--ink-muted); }
+  }
+</style>

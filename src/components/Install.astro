@@ -1,0 +1,55 @@
+---
+import { DOWNLOAD_URL } from '../links';
+---
+
+<section id="install" class="section" aria-labelledby="install-title">
+  <div class="container install">
+    <div class="section-head">
+      <p class="label">Liner notes</p>
+      <h2 id="install-title">Install and first launch</h2>
+      <p>
+        Grooveyard is free and isn't notarised by Apple, so macOS asks you to confirm the
+        first launch. It takes a minute and you only do it once.
+      </p>
+    </div>
+    <ol class="sleeve sleeve--tilt-left install__steps">
+      <li>
+        <h3>Drag it to Applications</h3>
+        <p>
+          <a href={DOWNLOAD_URL}>Download the .dmg</a>, open it and drag Grooveyard into
+          your Applications folder.
+        </p>
+      </li>
+      <li>
+        <h3>Choose Open Anyway</h3>
+        <p>
+          Open Grooveyard. macOS will say it can't check the app. Close the message, go to
+          <span class="chip">System Settings</span> &gt; <span class="chip">Privacy &amp; Security</span>,
+          scroll down and click <span class="chip">Open Anyway</span>.
+        </p>
+      </li>
+      <li>
+        <h3>Allow Music access</h3>
+        <p>When asked, let Grooveyard access Music so it can read your library.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<style>
+  .install__steps {
+    display: grid;
+    gap: var(--space-4);
+    max-width: 760px;
+    padding-left: calc(32px + 1.5em);
+    font-family: var(--font-body);
+  }
+  .install__steps li { display: grid; gap: var(--space-1); }
+  .install__steps li::marker {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .install__steps p { color: var(--ink-muted); }
+  .chip { color: var(--ink); }
+</style>

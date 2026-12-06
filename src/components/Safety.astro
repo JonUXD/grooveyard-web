@@ -1,0 +1,46 @@
+---
+const facts = [
+  { title: 'Never changes your library', body: 'Grooveyard only reads your library through Music. Nothing in it is changed.' },
+  { title: 'Never overwrites', body: 'If a file is already on your player, it is left alone.' },
+  { title: 'Checks every copy', body: 'Each file is copied exactly as it is, then checked.' },
+  { title: 'Quick repeat exports', body: 'Run it again after adding music and it gets through it quickly.' },
+];
+---
+
+<section class="section section--inverse" aria-labelledby="safety-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="label safety__eyebrow">Handle with care</p>
+      <h2 id="safety-title">Your library is safe with it.</h2>
+      <p>No accounts, no network, no analytics. Free and open source (MIT).</p>
+    </div>
+    <ul class="safety__grid">
+      {facts.map((f) => (
+        <li>
+          <h3>{f.title}</h3>
+          <p>{f.body}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .safety__eyebrow { color: var(--highlight); }
+  .safety__grid {
+    display: grid;
+    gap: var(--space-5) var(--gutter);
+    list-style: none;
+    padding: 0;
+  }
+  .safety__grid li {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+    padding-top: var(--space-3);
+    border-top: 2px solid var(--on-inverse);
+  }
+  @media (min-width: 640px) {
+    .safety__grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>

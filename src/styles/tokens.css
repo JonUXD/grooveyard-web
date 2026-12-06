@@ -1,0 +1,119 @@
+/*
+ * Design tokens from DESIGN.md (sections 2–6), named by role, not by colour.
+ * Change values here; never hard-code hex values in components.
+ */
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("/fonts/fraunces-var.woff2") format("woff2");
+  font-weight: 600 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/dm-sans-var.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Mono";
+  src: url("/fonts/space-mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Mono";
+  src: url("/fonts/space-mono-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Colour roles (DESIGN.md name in comments) */
+  --surface: #F5ECD7;          /* Cream Paper: page background */
+  --surface-raised: #FBF5E6;   /* Warm Ivory: cards, sleeves */
+  --surface-inverse: #0A4F4B;  /* Deep Teal: dark sections, footer */
+  --ink: #2B1D14;              /* Ink Brown: text, outlines, hard shadows */
+  --ink-muted: #6B5A4A;        /* Sepia: secondary text, captions */
+  --line: #D9C9A3;             /* Tan Line: hairlines, dividers */
+  --accent: #0F766E;           /* Groove Teal: primary buttons, links */
+  --accent-glow: #17A89B;      /* Bright Teal: hover glow on dark */
+  --highlight: #F5B83D;        /* Label Amber: one spark per section. Never as text on light surfaces. */
+  --warning: #B5481F;          /* Rust: link hover, warnings. Bold/large text only. */
+
+  /* Text on coloured surfaces */
+  --on-accent: var(--surface-raised);   /* 5.0:1 on accent */
+  --on-inverse: var(--surface);         /* text on Deep Teal */
+  --on-highlight: var(--ink);           /* 9.2:1 on amber */
+
+  /* Type */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, "SF Mono", monospace;
+
+  --text-hero: clamp(48px, 8vw, 96px);
+  --text-h2: clamp(32px, 5vw, 48px);
+  --text-h3: 24px;
+  --text-body: 18px;
+  --text-small: 14px;
+  --text-label: 13px;
+  --text-code: 15px;
+  --measure: 62ch;
+
+  /* Surfaces & depth (section 6) */
+  --radius: 12px;
+  --radius-pill: 999px;
+  --border-width: 2px;
+  --border: var(--border-width) solid var(--ink);
+  --shadow-offset: 4px;
+  --shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--ink);
+  --shadow-raised: 6px 6px 0 var(--ink);
+  --shadow-overlay: 8px 8px 0 var(--ink);
+  --lift: translate(-2px, -2px);
+  --press: translate(4px, 4px);
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 40px;
+  --space-6: 64px;
+  --space-7: 96px;
+  --space-8: 144px;
+
+  /* Layout */
+  --content-width: 1080px;
+  --gutter: 24px;
+  --page-margin: var(--space-4);
+  --section-pad: var(--space-7);
+
+  /* Motion */
+  --ease: 120ms ease-out;
+  --spin-duration: 24s;
+}
+
+@media (max-width: 1023px) {
+  :root { --section-pad: 80px; }
+}
+
+@media (max-width: 639px) {
+  :root {
+    --gutter: 16px;
+    --page-margin: var(--space-3);
+    --section-pad: var(--space-6);
+    --shadow-offset: 3px;
+    --shadow-raised: 4px 4px 0 var(--ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -249,12 +249,25 @@ grooveyard-web/
 ```
 
 **Design tokens (`tokens.css`)**
+
+Tokens are named by role, not by colour, so a palette change never means renaming. `src/styles/tokens.css` is the source of truth; this is the mapping:
+
 ```css
 :root {
-  --paper: #F5ECD7;   --ivory: #FBF5E6;   --ink: #2B1D14;
-  --sepia: #6B5A4A;   --tan: #D9C9A3;
-  --teal: #0F766E;    --teal-deep: #0A4F4B;  --teal-bright: #17A89B;
-  --amber: #F5B83D;   --rust: #B5481F;
+  --surface: #F5ECD7;          /* Cream Paper */
+  --surface-raised: #FBF5E6;   /* Warm Ivory */
+  --surface-inverse: #0A4F4B;  /* Deep Teal */
+  --ink: #2B1D14;              /* Ink Brown */
+  --ink-muted: #6B5A4A;        /* Sepia */
+  --line: #D9C9A3;             /* Tan Line */
+  --accent: #0F766E;           /* Groove Teal */
+  --accent-glow: #17A89B;      /* Bright Teal */
+  --highlight: #F5B83D;        /* Label Amber */
+  --warning: #B5481F;          /* Rust */
+
+  --on-accent: var(--surface-raised);
+  --on-inverse: var(--surface);
+  --on-highlight: var(--ink);
 
   --font-display: "Fraunces", Georgia, serif;
   --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
@@ -263,14 +276,16 @@ grooveyard-web/
   --radius: 12px;
   --border: 2px solid var(--ink);
   --shadow: 4px 4px 0 var(--ink);
-  --shadow-hover: 6px 6px 0 var(--ink);
+  --shadow-raised: 6px 6px 0 var(--ink);
 
   --space-1: 4px; --space-2: 8px; --space-3: 16px; --space-4: 24px;
-  --space-5: 40px; --space-6: 64px; --space-7: 96px;
+  --space-5: 40px; --space-6: 64px; --space-7: 96px; --space-8: 144px;
 }
-@media (max-width: 640px) { :root { --shadow: 3px 3px 0 var(--ink); } }
+@media (max-width: 639px) { :root { --shadow-offset: 3px; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 ```
+
+Fonts are self-hosted Latin-subset `.woff2` files in `public/fonts/` (OFL, see `public/fonts/LICENSE.md`). Shared URLs (download, repo, licence) live in `src/links.ts`.
 
 **Implementation rules**
 - Self-host fonts (Fontsource packages or downloaded woff2 files); no requests to Google Fonts or any third party.

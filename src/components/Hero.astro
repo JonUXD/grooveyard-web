@@ -1,0 +1,121 @@
+---
+import { Image } from 'astro:assets';
+import icon from '../assets/icon-flat-1024.png';
+import { DOWNLOAD_URL, REPO_URL } from '../links';
+
+const tree = `The Beach Boys/
+└── 1962 - Surfin' Safari/
+    └── 01 Surfin' Safari.mp3`;
+---
+
+<section class="hero section" aria-labelledby="hero-title">
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <p class="badge label">Free · Open source</p>
+      <h1 id="hero-title">Copy your Apple Music library to your MP3 player.</h1>
+      <p class="hero__lede">
+        Grooveyard reads your library through Music and copies your songs into tidy
+        artist and album folders that any player can read. Your Music library stays
+        exactly as it is.
+      </p>
+      <div class="hero__actions">
+        <a class="button button--primary" href={DOWNLOAD_URL}>
+          <span>Download for Mac</span>
+          <span class="button__sub">macOS 13+ · free · .dmg</span>
+        </a>
+        <a class="button button--secondary" href={REPO_URL}>View on GitHub</a>
+      </div>
+      <figure class="hero__tree">
+        <figcaption class="label hero__tree-label">On your player</figcaption>
+        <pre class="code-block" aria-label="Example folder: The Beach Boys, 1962 - Surfin' Safari, 01 Surfin' Safari.mp3">{tree}</pre>
+      </figure>
+    </div>
+
+    <div class="hero__art">
+      <svg class="hero__grooves" viewBox="0 0 400 400" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="200" cy="200" r="196" />
+          <circle cx="200" cy="200" r="172" />
+          <circle cx="200" cy="200" r="148" />
+          <circle cx="200" cy="200" r="124" />
+          <circle cx="200" cy="200" r="100" />
+        </g>
+        <path class="hero__sheen" d="M200 16 A184 184 0 0 1 368 120" fill="none" stroke-width="3" stroke-linecap="round" />
+      </svg>
+      <div class="sleeve sleeve--tilt-right hero__sleeve">
+        <Image
+          src={icon}
+          alt="Grooveyard app icon: a USB stick holding a vinyl record"
+          widths={[240, 360, 720]}
+          sizes="(max-width: 639px) 240px, 360px"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero__grid {
+    display: grid;
+    gap: var(--space-6);
+  }
+  .hero__copy {
+    display: grid;
+    gap: var(--space-4);
+    justify-items: start;
+  }
+  .hero__lede { color: var(--ink-muted); }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    width: 100%;
+  }
+  .hero__tree {
+    display: grid;
+    gap: var(--space-2);
+    max-width: 100%;
+    margin-top: var(--space-2);
+  }
+  .hero__tree-label { color: var(--ink-muted); }
+  .hero__tree .code-block { font-size: 14px; }
+
+  .hero__art {
+    position: relative;
+    display: grid;
+    place-items: center;
+    order: -1;
+    padding: var(--space-4);
+  }
+  .hero__grooves {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    color: var(--line);
+    animation: spin var(--spin-duration) linear infinite;
+  }
+  .hero__sheen { stroke: var(--ink-muted); }
+  .hero__sleeve {
+    position: relative;
+    padding: var(--space-3);
+    width: min(272px, 72vw);
+  }
+  .hero__sleeve :global(img) { border-radius: 8px; width: 100%; }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  @media (min-width: 1024px) {
+    .hero__grid {
+      grid-template-columns: 7fr 5fr;
+      column-gap: var(--gutter);
+      align-items: center;
+    }
+    .hero__art { order: 0; aspect-ratio: 1; }
+    .hero__sleeve { width: 360px; max-width: 100%; padding: var(--space-4); }
+  }
+</style>

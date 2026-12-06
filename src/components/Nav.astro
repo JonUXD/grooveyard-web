@@ -1,0 +1,67 @@
+---
+import { Image } from 'astro:assets';
+import icon from '../assets/icon-flat-1024.png';
+import { DOWNLOAD_URL, REPO_URL } from '../links';
+---
+
+<header class="nav">
+  <div class="container nav__inner">
+    <a class="nav__brand" href="/">
+      <Image src={icon} alt="" width={32} height={32} densities={[1, 2]} loading="eager" class="nav__icon" />
+      <span>Grooveyard</span>
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav__links">
+        <li class="nav__link"><a href="#how-it-works">How it works</a></li>
+        <li class="nav__link"><a href="#faq">FAQ</a></li>
+        <li class="nav__link"><a href={REPO_URL}>GitHub</a></li>
+        <li><a class="button button--primary button--compact" href={DOWNLOAD_URL}>Download</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .nav {
+    background: var(--surface);
+    border-bottom: var(--border);
+  }
+  .nav__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    min-height: 72px;
+  }
+  .nav__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    color: var(--ink);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+    font-weight: 700;
+    font-size: 24px;
+  }
+  .nav__brand:hover { color: var(--ink); }
+  .nav__icon { border-radius: 8px; }
+  .nav__links {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    list-style: none;
+    padding: 0;
+  }
+  .nav__link a {
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 16px;
+  }
+  .nav__link a:hover { color: var(--warning); text-decoration: underline; }
+  @media (max-width: 639px) {
+    .nav__link { display: none; }
+  }
+</style>
