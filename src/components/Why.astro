@@ -13,6 +13,20 @@ const sleeves = [
     body: 'It reads your library through Music and copies each song into an Artist / Year - Album folder on your player.',
   },
 ];
+
+// Same example as the hero, so the page tells one story.
+const songs = [
+  { title: 'County Fair', artist: 'The Beach Boys', album: "Surfin' Safari" },
+  { title: "Farmer's Daughter", artist: 'The Beach Boys', album: "Surfin' U.S.A." },
+  { title: "Surfin' Safari", artist: 'The Beach Boys', album: "Surfin' Safari" },
+];
+
+const tree = `The Beach Boys/
+├── 1962 - Surfin' Safari/
+│   ├── 01 Surfin' Safari.mp3
+│   └── 02 County Fair.mp3
+└── 1963 - Surfin' U.S.A./
+    └── 02 Farmer's Daughter.mp3`;
 ---
 
 <section class="section" aria-labelledby="why-title">
@@ -29,6 +43,49 @@ const sleeves = [
         </li>
       ))}
     </ul>
+
+    <figure class="flow" aria-labelledby="flow-caption">
+      <figcaption id="flow-caption" class="visually-hidden">
+        Before and after: in Music, songs are one flat list. On your player, Grooveyard
+        puts them in artist and album folders.
+      </figcaption>
+
+      <div class="flow__side">
+        <p class="label flow__label">Before · in Music</p>
+        <div class="sleeve flow__panel">
+          <table class="flow__table">
+            <thead>
+              <tr><th scope="col">Title</th><th scope="col">Artist</th><th scope="col">Album</th></tr>
+            </thead>
+            <tbody>
+              {songs.map((s) => (
+                <tr><td>{s.title}</td><td>{s.artist}</td><td>{s.album}</td></tr>
+              ))}
+            </tbody>
+          </table>
+          <p class="small flow__note">One long list. The files live wherever Music keeps them.</p>
+        </div>
+      </div>
+
+      <div class="flow__bridge" aria-hidden="true">
+        <svg class="flow__record" viewBox="0 0 64 64">
+          <circle cx="32" cy="32" r="30" fill="var(--ink)" />
+          <circle cx="32" cy="32" r="23" fill="none" stroke="var(--ink-muted)" stroke-width="1.5" />
+          <circle cx="32" cy="32" r="17" fill="none" stroke="var(--ink-muted)" stroke-width="1.5" />
+          <circle cx="32" cy="32" r="10" fill="var(--highlight)" />
+          <circle cx="32" cy="32" r="2.5" fill="var(--surface)" />
+        </svg>
+        <span class="label">Grooveyard</span>
+        <svg class="flow__arrow" viewBox="0 0 48 16">
+          <path d="M2 8 H42 M34 2 L44 8 L34 14" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+
+      <div class="flow__side">
+        <p class="label flow__label">After · on your player</p>
+        <pre class="code-block flow__tree" aria-label="Folders on the player: The Beach Boys, with 1962 - Surfin' Safari holding 01 Surfin' Safari and 02 County Fair, and 1963 - Surfin' U.S.A. holding 02 Farmer's Daughter.">{tree}</pre>
+      </div>
+    </figure>
   </div>
 </section>
 
@@ -41,10 +98,78 @@ const sleeves = [
   }
   .why__grid li { display: grid; gap: var(--space-3); align-content: start; }
   .why__grid p { color: var(--ink-muted); }
+
+  /* ---------- Before → after diagram ---------- */
+  .flow {
+    display: grid;
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+  }
+  .flow__side {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+    min-width: 0;
+  }
+  .flow__label { color: var(--ink-muted); }
+  .flow__panel { padding: var(--space-3) var(--space-4); box-shadow: var(--shadow); }
+
+  .flow__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-small);
+    line-height: 1.4;
+  }
+  .flow__table th {
+    text-align: left;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+    padding-bottom: var(--space-2);
+    border-bottom: 2px solid var(--ink);
+  }
+  .flow__table td {
+    padding-block: var(--space-2);
+    padding-right: var(--space-2);
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  .flow__note { margin-top: var(--space-3); }
+
+  .flow__tree {
+    font-size: 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .flow__bridge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .flow__record { width: 56px; height: 56px; }
+  .flow__arrow {
+    width: 48px;
+    height: 16px;
+    margin-block: var(--space-3); /* room for the rotation while stacked */
+    transform: rotate(90deg); /* points down while stacked */
+  }
+
   @media (min-width: 640px) {
     .why__grid { grid-template-columns: repeat(2, 1fr); }
   }
+
   @media (min-width: 1024px) {
     .why__grid { grid-template-columns: repeat(3, 1fr); }
+    .flow {
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: start;
+      column-gap: var(--space-4);
+    }
+    .flow__bridge { align-self: center; }
+    .flow__arrow { transform: none; margin-block: 0; }
   }
 </style>
