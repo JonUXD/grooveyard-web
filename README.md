@@ -53,4 +53,4 @@ Every push to `main` is deployed by Vercel. Other branches get a preview URL.
 
 ## Licence
 
-Fonts (Fraunces, DM Sans, Space Mono) are under the SIL Open Font License; see `public/fonts/LICENSE.md`. Not affiliated with or endorsed by Apple.
+The site code is under the [MIT License](LICENSE). Fonts (Fraunces, DM Sans, Space Mono) are under the SIL Open Font License; see `public/fonts/LICENSE.md`. Not affiliated with or endorsed by Apple.

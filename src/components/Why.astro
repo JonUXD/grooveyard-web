@@ -1,4 +1,6 @@
 ---
+import AlbumSleeve from './AlbumSleeve.astro';
+
 const sleeves = [
   {
     title: 'Players read folders',
@@ -83,6 +85,10 @@ const tree = `The Beach Boys/
 
       <div class="flow__side">
         <p class="label flow__label">After · on your player</p>
+        <div class="flow__sleeves">
+          <AlbumSleeve title="Surfin' Safari" year="1962" size={80} />
+          <AlbumSleeve title="Surfin' U.S.A." year="1963" size={80} variant="noon" />
+        </div>
         <pre class="code-block flow__tree" aria-label="Folders on the player: The Beach Boys, with 1962 - Surfin' Safari holding 01 Surfin' Safari and 02 County Fair, and 1963 - Surfin' U.S.A. holding 02 Farmer's Daughter.">{tree}</pre>
       </div>
     </figure>
@@ -138,6 +144,8 @@ const tree = `The Beach Boys/
     vertical-align: top;
   }
   .flow__note { margin-top: var(--space-3); }
+
+  .flow__sleeves { display: flex; gap: var(--space-3); margin-bottom: var(--space-2); }
 
   .flow__tree {
     font-size: 14px;
